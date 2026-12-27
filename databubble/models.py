@@ -583,8 +583,12 @@ class JourneyResult:
 
     # -- gates ------------------------------------------------------------
     def is_reliable(self) -> bool:
-        """True when the journey completed and assumptions were not violated."""
-        return not self.halted and self.assumptions_met is not False
+        """True when the journey completed, no residual check was flagged and the curve shape passed its check."""
+        if self.halted or self.assumptions_met is False:
+            return False
+        # The API reports the residual checks (assumptions_met) and the curve-shape check
+        # (transformation_validated) as two facts; a failed shape check is not reliable either.
+        return self.raw.get("transformation_validated") is not False
 
     def has_warnings(self) -> bool:
         return len(self.warnings) > 0

@@ -814,3 +814,15 @@ def test_journey_export_pdf_without_http_raises():
     )
     with pytest.raises(SDKUsageError, match="export_pdf"):
         result.export_pdf()
+
+
+def test_a_failed_curve_shape_check_is_not_reliable():
+    from databubble.models import JourneyResult
+
+    def result(**raw):
+        return JourneyResult(journey_type="elasticity", halted=False, halt_reason=None, primary_estimate=-0.8,
+                             plain_english_summary="", warnings=[], assumptions_met=True, raw=raw)
+
+    assert result(transformation_validated=False).is_reliable() is False
+    assert result(transformation_validated=True).is_reliable() is True
+    assert result().is_reliable() is True
