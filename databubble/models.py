@@ -588,7 +588,7 @@ class JourneyResult:
             return False
         # The API reports the residual checks (assumptions_met) and the curve-shape check
         # (transformation_validated) as two facts; a failed shape check is not reliable either.
-        return self.raw.get("transformation_validated") is not False
+        return self.result.get("transformation_validated") is not False
 
     def has_warnings(self) -> bool:
         return len(self.warnings) > 0

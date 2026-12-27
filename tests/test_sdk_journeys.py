@@ -821,7 +821,7 @@ def test_a_failed_curve_shape_check_is_not_reliable():
 
     def result(**raw):
         return JourneyResult(journey_type="elasticity", halted=False, halt_reason=None, primary_estimate=-0.8,
-                             plain_english_summary="", warnings=[], assumptions_met=True, raw=raw)
+                             plain_english_summary="", warnings=[], assumptions_met=True, raw={"result": raw})
 
     assert result(transformation_validated=False).is_reliable() is False
     assert result(transformation_validated=True).is_reliable() is True
