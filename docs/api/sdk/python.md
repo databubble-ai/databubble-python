@@ -122,7 +122,7 @@ result.revenue_implication   # str or None — elasticity only
 result.recommended           # list[str] — driver only
 result.caution               # list[str] — driver only
 result.excluded              # list[str] — driver only
-result.is_reliable()         # bool — not halted AND assumptions_met is not False
+result.is_reliable()         # bool — not halted, assumptions_met is not False, transformation_validated is not False
 result.raw                   # dict — full API response
 ```
 

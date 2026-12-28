@@ -7,6 +7,13 @@ every diff. Add an entry here as part of each PR, in the same PR.
 
 Format: date, branch/PR, one or two lines on what changed and why.
 
+## 2026-12-28 — unreleased: `is_reliable()` also reads the curve-shape check
+
+The API now reports the residual checks (`assumptions_met`) and the curve-shape check
+(`transformation_validated`) as two separate facts. `JourneyResult.is_reliable()` returns False when
+either failed, so a fit whose curve shape failed its check does not read as reliable. Not published:
+the version is unchanged until a release is cut.
+
 ## 2026-09-08 — 0.8.0: close the 15-route SDK gap (DEF-0030)
 
 An independent audit of the app repo's full route table against this SDK's
